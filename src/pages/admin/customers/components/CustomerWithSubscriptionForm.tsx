@@ -181,7 +181,7 @@ export default function CustomerWithSubscriptionForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+    <form onSubmit={handleSubmit} className="space-y-4" noValidate>
       {/* Datos del cliente */}
       <div>
         <h3 className="mb-4 text-lg font-semibold text-foreground-900 flex items-center gap-2">
@@ -189,7 +189,7 @@ export default function CustomerWithSubscriptionForm({
           Datos del cliente
         </h3>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="Empresa" htmlFor="c-company" required error={errors.company} className="sm:col-span-2">
             <TextInput
               id="c-company"
@@ -435,7 +435,7 @@ export default function CustomerWithSubscriptionForm({
 
       {formError && <FormError message={formError} />}
 
-      <div className="flex flex-col gap-2 sm:flex-row sm:justify-end">
+      <div className="flex flex-col gap-1.5 sm:flex-row sm:justify-end">
         <Button variant="outline" onClick={onCancel}>
           Cancelar
         </Button>
