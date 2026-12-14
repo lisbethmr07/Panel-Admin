@@ -4,6 +4,7 @@ import StatCard from "@/components/base/StatCard";
 import MrrPanel from "@/pages/admin/dashboard/components/MrrPanel";
 import { OverduePanel, RenewalPanel } from "@/pages/admin/dashboard/components/AlertPanels";
 import DeliveryPanel from "@/pages/admin/dashboard/components/DeliveryPanel";
+import RevenueOverview from "@/pages/admin/dashboard/components/RevenueOverview";
 import DashboardEditor from "@/pages/admin/dashboard/components/DashboardEditor";
 import { useNexora } from "@/lib/nexora/store";
 import { useDashboardSettings } from "@/pages/admin/dashboard/useDashboardSettings";
@@ -301,6 +302,13 @@ function FullDashboard() {
           projects={projects.filter((item) => item.status !== "completado").slice(0, 5)}
           customers={customers}
         />
+      </div>
+
+      <div className="mt-6 border-t pt-6">
+        <h2 className="text-2xl font-bold text-foreground-900 mb-4">
+          <i className="ri-money-dollar-circle-line mr-2"></i>Análisis de Ingresos
+        </h2>
+        <RevenueOverview payments={payments} />
       </div>
 
       <DashboardEditor
