@@ -1,0 +1,197 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║                     CHECKLIST DE DEPLOY                             ║
+║                   Panel Admin Nexora - Lisbeth MR                    ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+FASE 1: PREPARACIÓN
+═══════════════════════════════════════════════════════════════════════
+
+□ [ ] Instalar Node.js
+     → Descargar: https://nodejs.org/
+     → Versión: 18 o superior (LTS recomendado)
+     → Verificar: node --version
+
+□ [ ] Instalar Git
+     → Descargar: https://git-scm.com/
+     → Verificar: git --version
+
+□ [ ] Verificar requisitos ejecutando:
+     .\VERIFICAR.bat
+
+═══════════════════════════════════════════════════════════════════════
+
+FASE 2: DEPLOY AUTOMÁTICO
+═══════════════════════════════════════════════════════════════════════
+
+□ [ ] Ejecutar script de deploy:
+     .\DEPLOY_NOW.bat
+
+     Este script hará automáticamente:
+     ✓ npm install
+     ✓ npm run type-check
+     ✓ npm run lint
+     ✓ npm run build
+     ✓ Configurar Git
+     ✓ Crear primer commit
+     ✓ Subir a GitHub
+
+═══════════════════════════════════════════════════════════════════════
+
+FASE 3: CONFIGURAR VERCEL
+═══════════════════════════════════════════════════════════════════════
+
+□ [ ] Ir a Vercel:
+     https://vercel.com
+
+□ [ ] Iniciar sesión / Registrarse
+     → Opción: Conectar con GitHub
+
+□ [ ] Importar proyecto:
+     → Click "Add New..." → "Project"
+     → Seleccionar repositorio: PanelAdminNexora
+     → Click "Import"
+
+□ [ ] Configurar variables de entorno:
+     → Project Settings → Environment Variables
+     
+     Agregar:
+     • VITE_PUBLIC_SUPABASE_URL
+       Valor: https://jzkfbhsctzlkomgeutrv.supabase.co
+     
+     • VITE_PUBLIC_SUPABASE_ANON_KEY
+       Valor: sb_publishable_8mwusNiuexdRgDg3QqkeAQ_nPdch2SK
+
+□ [ ] Deploy:
+     → Click "Deploy"
+     → Esperar confirmación (2-5 minutos)
+
+═══════════════════════════════════════════════════════════════════════
+
+FASE 4: VERIFICACIÓN
+═══════════════════════════════════════════════════════════════════════
+
+□ [ ] Verificar GitHub:
+     → https://github.com/lisbethmr07/PanelAdminNexora
+     → Revisar commits subidos
+
+□ [ ] Verificar Vercel Deploy:
+     → Vercel Dashboard → Panel Admin Nexora
+     → Status: ✓ Ready (verde)
+     → Click en la URL para abrir la app
+
+□ [ ] Probar la aplicación:
+     → Cargar página principal
+     → Probar navegación
+     → Verificar conexión con Supabase
+     → Si hay login: intentar autenticarse
+
+□ [ ] Desarrollo local (opcional):
+     → npm run dev
+     → Acceder a http://localhost:5173
+     → Verificar que funciona igual que en producción
+
+═══════════════════════════════════════════════════════════════════════
+
+FASE 5: POST-DEPLOY
+═══════════════════════════════════════════════════════════════════════
+
+□ [ ] Configurar auto-deploy (si lo deseas):
+     → Vercel automáticamente hace push en cada cambio a 'main'
+     → Puedes deshabilitar en Settings
+
+□ [ ] Configurar dominio personalizado (opcional):
+     → Vercel → Project Settings → Domains
+     → Agregar dominio personalizado (ej: panel-admin.com)
+
+□ [ ] Monitorear alertas:
+     → Vercel notificará si hay errores en deploy
+     → GitHub notificará de issues/PRs
+
+□ [ ] Backup de base de datos:
+     → Supabase Dashboard
+     → Configurar backups automáticos
+
+═══════════════════════════════════════════════════════════════════════
+
+INFORMACIÓN IMPORTANTE
+═══════════════════════════════════════════════════════════════════════
+
+GitHub Repository:
+  URL: https://github.com/lisbethmr07/PanelAdminNexora
+  Usuario: lisbethmr07
+  Rama principal: main
+
+Vercel Project:
+  Nombre: Panel Admin Nexora
+  URL: https://panel-admin-nexora.vercel.app
+  Framework: Vite + React
+
+Base de Datos:
+  Proveedor: Supabase
+  URL: https://jzkfbhsctzlkomgeutrv.supabase.co
+  Estado: Conectada ✓
+
+═══════════════════════════════════════════════════════════════════════
+
+COMANDOS ÚTILES DESPUÉS DEL DEPLOY
+═══════════════════════════════════════════════════════════════════════
+
+Ver cambios pendientes:
+  git status
+
+Ver historial de commits:
+  git log --oneline
+
+Hacer cambios y subir:
+  git add .
+  git commit -m "Descripción del cambio"
+  git push
+
+Ver logs en Vercel:
+  → Vercel Dashboard → Deployments → Click en deploy → Logs
+
+═══════════════════════════════════════════════════════════════════════
+
+🆘 TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════════
+
+Si npm install falla:
+  → Elimina: node_modules y package-lock.json
+  → Ejecuta: npm install nuevamente
+
+Si git push falla:
+  → Verifica: git config user.name
+  → Verifica: git config user.email
+  → Verifica permisos en GitHub
+
+Si Vercel no detecta cambios:
+  → Verifica que hiciste commit con 'main' (no 'master')
+  → Recarga Vercel dashboard
+
+Si Vercel build falla:
+  → Revisa logs en Vercel Dashboard
+  → Verifica variables de entorno
+  → Ejecuta npm run build localmente
+
+═══════════════════════════════════════════════════════════════════════
+
+🎯 RESULTADO FINAL
+═══════════════════════════════════════════════════════════════════════
+
+✓ Código limpio subido a GitHub
+✓ Aplicación deployada en Vercel
+✓ Base de datos conectada
+✓ Auto-deploy en cada push
+✓ Listo para producción
+
+¡TU PANEL ADMIN NEXORA ESTÁ EN VIVO! 🚀
+
+═══════════════════════════════════════════════════════════════════════
+
+¿Alguna duda o problema? 
+
+Vuelve a ejecutar: .\DEPLOY_NOW.bat
+
+¡Éxito! 🎉
+
+═══════════════════════════════════════════════════════════════════════
