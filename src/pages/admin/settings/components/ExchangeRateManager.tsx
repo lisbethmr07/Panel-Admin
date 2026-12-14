@@ -3,7 +3,6 @@ import Button from "@/components/base/Button";
 import Card from "@/components/base/Card";
 import { TextInput } from "@/components/base/FormField";
 import { getCurrentRate, setManualRate } from "@/lib/nexora/currency";
-import { formatDate } from "@/lib/nexora/format";
 
 export default function ExchangeRateManager() {
   const [usdToDop, setUsdToDop] = useState(getCurrentRate("USD", "DOP").toString());

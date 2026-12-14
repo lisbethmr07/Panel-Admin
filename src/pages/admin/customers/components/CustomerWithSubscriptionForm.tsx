@@ -3,7 +3,6 @@ import Button from "@/components/base/Button";
 import { Field, FormError, SelectInput, TextInput } from "@/components/base/FormField";
 import type { Customer, CustomerStatus, Subscription, Currency } from "@/lib/nexora/types";
 import { slugId } from "@/lib/nexora/format";
-import { getCurrencyLabel } from "@/lib/nexora/currency";
 
 interface CustomerWithSubscriptionFormProps {
   initial?: Customer;
@@ -61,7 +60,7 @@ export default function CustomerWithSubscriptionForm({
   const updateSubscription = (
     index: number,
     key: keyof (typeof subscriptions)[0],
-    value: string
+    value: any
   ) => {
     setSubscriptions((prev) => {
       const next = [...prev];
