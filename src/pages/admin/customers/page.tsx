@@ -9,16 +9,16 @@ import PageHeader from "@/components/base/PageHeader";
 import SearchInput from "@/components/base/SearchInput";
 import { SelectInput } from "@/components/base/FormField";
 import { EmptyState } from "@/components/base/StatCard";
-import CustomerForm from "@/pages/admin/customers/components/CustomerForm";
+import CustomerWithSubscriptionForm from "@/pages/admin/customers/components/CustomerWithSubscriptionForm";
 import { useNexora } from "@/lib/nexora/store";
 import { canManage, loadSession } from "@/lib/nexora/session";
 import { customerStatusMeta } from "@/lib/nexora/status";
 import { money } from "@/lib/nexora/format";
 import { monthlyEquivalent } from "@/lib/nexora/calc";
-import type { Customer, CustomerStatus } from "@/lib/nexora/types";
+import type { Customer, CustomerStatus, Subscription } from "@/lib/nexora/types";
 
 export default function CustomersPage() {
-  const { data, addCustomer, updateCustomer, deleteCustomer } = useNexora();
+  const { data, addCustomer, updateCustomer, deleteCustomer, addSubscription } = useNexora();
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<"todos" | CustomerStatus>("todos");
   const [openForm, setOpenForm] = useState(false);
@@ -231,13 +231,14 @@ export default function CustomersPage() {
         open={openForm}
         onClose={() => setOpenForm(false)}
         title="Nuevo cliente"
-        subtitle="Se guarda como registro de demostración en este navegador."
+        subtitle="Crea clientes y agrega suscripciones directamente."
         width="lg"
       >
-        <CustomerForm
+        <CustomerWithSubscriptionForm
           onCancel={() => setOpenForm(false)}
-          onSubmit={(customer) => {
+          onSubmit={(customer, subscriptions) => {
             addCustomer(customer);
+            subscriptions.forEach((sub) => addSubscription(sub));
             setOpenForm(false);
           }}
         />
@@ -251,11 +252,12 @@ export default function CustomersPage() {
         width="lg"
       >
         {editing && (
-          <CustomerForm
+          <CustomerWithSubscriptionForm
             initial={editing}
             onCancel={() => setEditing(null)}
-            onSubmit={(customer) => {
+            onSubmit={(customer, subscriptions) => {
               updateCustomer(customer);
+              subscriptions.forEach((sub) => addSubscription(sub));
               setEditing(null);
             }}
           />
