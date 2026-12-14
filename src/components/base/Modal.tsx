@@ -46,7 +46,7 @@ export default function Modal({
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className={`relative flex max-h-[90vh] w-full flex-col overflow-hidden rounded-t-xl border border-background-200 bg-background-50 sm:rounded-lg ${
+        className={`relative flex max-h-[95vh] w-full flex-col overflow-hidden rounded-t-xl border border-background-200 bg-background-50 sm:rounded-lg ${
           width === "lg" ? "sm:max-w-4xl" : "sm:max-w-lg"
         }`}
       >

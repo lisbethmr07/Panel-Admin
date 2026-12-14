@@ -181,15 +181,15 @@ export default function CustomerWithSubscriptionForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+    <form onSubmit={handleSubmit} className="space-y-3" noValidate>
       {/* Datos del cliente */}
       <div>
-        <h3 className="mb-4 text-lg font-semibold text-foreground-900 flex items-center gap-2">
+        <h3 className="mb-3 text-base font-semibold text-foreground-900 flex items-center gap-2">
           <i className="ri-building-2-line"></i>
           Datos del cliente
         </h3>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           <Field label="Empresa" htmlFor="c-company" required error={errors.company} className="sm:col-span-2">
             <TextInput
               id="c-company"
@@ -267,11 +267,11 @@ export default function CustomerWithSubscriptionForm({
       </div>
 
       {/* Contacto principal */}
-      <div className="rounded-md border border-background-200 bg-background-100 p-4">
-        <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.1em] text-foreground-500">
+      <div className="rounded-md border border-background-200 bg-background-100 p-3">
+        <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-foreground-500">
           {initial ? "Contacto principal (editable)" : "Contacto principal"}
         </p>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           <Field label="Nombre" htmlFor="c-contact-name" required={!initial} error={errors.contactName}>
             <TextInput
               id="c-contact-name"
@@ -321,8 +321,8 @@ export default function CustomerWithSubscriptionForm({
 
       {/* Suscripciones (solo si es activo) */}
       {form.status === "activo" && (
-        <div className="rounded-md border border-primary-200 bg-primary-50 p-4">
-          <div className="flex items-center justify-between mb-4">
+        <div className="rounded-md border border-primary-200 bg-primary-50 p-3">
+          <div className="flex items-center justify-between mb-3">
             <p className="text-sm font-semibold text-foreground-900 flex items-center gap-2">
               <i className="ri-repeat-2-line"></i>
               Suscripciones y planes de pago
@@ -343,11 +343,11 @@ export default function CustomerWithSubscriptionForm({
               Haz click en "Agregar plan" para definir las suscripciones de este cliente.
             </p>
           ) : (
-            <div className="space-y-3">
+            <div className="space-y-2">
               {subscriptions.map((sub, index) => (
                 <div
                   key={index}
-                  className="bg-white p-3 rounded border border-primary-200 flex flex-col gap-3"
+                  className="bg-white p-2 rounded border border-primary-200 flex flex-col gap-2"
                 >
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
                     <div>
@@ -440,7 +440,7 @@ export default function CustomerWithSubscriptionForm({
           Cancelar
         </Button>
         <Button type="submit" icon="ri-check-line">
-          {initial ? "Guardar cambios" : "Crear cliente"}
+          {initial ? "Guardar cambios" : "Guardar cliente"}
         </Button>
       </div>
     </form>
