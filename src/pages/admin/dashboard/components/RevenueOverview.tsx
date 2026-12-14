@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Payment } from "@/lib/nexora/types";
 import {
   revenueByMonth,
@@ -11,48 +12,75 @@ import { money, TODAY } from "@/lib/nexora/format";
 import Card, { CardHeader } from "@/components/base/Card";
 import StatCard from "@/components/base/StatCard";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
+import Button from "@/components/base/Button";
 
 interface RevenueOverviewProps {
   payments: Payment[];
 }
 
 export default function RevenueOverview({ payments }: RevenueOverviewProps) {
+  const [currency, setCurrency] = useState<"USD" | "DOP">("USD");
+  
   const currentMonth = TODAY.substring(0, 7);
-  const monthRevenue = revenueByMonth(payments, currentMonth);
-  const yearRevenue = revenueYearToDate(payments);
-  const pendingRevenue = totalPendingRevenue(payments);
-  const overdueRevenue = totalOverdueRevenue(payments);
-  const avgMonthly = averageMonthlyRevenue(payments);
-  const monthlyBreakdown = monthlyRevenueBreakdown(payments);
+  const monthRevenue = revenueByMonth(payments, currentMonth, currency);
+  const yearRevenue = revenueYearToDate(payments, currency);
+  const pendingRevenue = totalPendingRevenue(payments, currency);
+  const overdueRevenue = totalOverdueRevenue(payments, currency);
+  const avgMonthly = averageMonthlyRevenue(payments, currency);
+  const monthlyBreakdown = monthlyRevenueBreakdown(payments, currency);
 
   return (
     <>
+      {/* Selector de moneda */}
+      <div className="mb-4 flex items-center justify-between">
+        <div>
+          <h3 className="text-base font-semibold text-foreground-900">Ingresos y Pagos</h3>
+          <p className="text-sm text-foreground-500">Monitorea el flujo de ingresos en tiempo real</p>
+        </div>
+        <div className="flex gap-2">
+          <Button
+            variant={currency === "USD" ? "primary" : "outline"}
+            size="sm"
+            onClick={() => setCurrency("USD")}
+          >
+            USD
+          </Button>
+          <Button
+            variant={currency === "DOP" ? "primary" : "outline"}
+            size="sm"
+            onClick={() => setCurrency("DOP")}
+          >
+            DOP
+          </Button>
+        </div>
+      </div>
+
       {/* Resumen rápido */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
           label="Ingresos este mes"
-          value={money(monthRevenue)}
+          value={money(monthRevenue, false, currency)}
           hint={`Pagos confirmados en ${currentMonth}`}
           icon="ri-money-dollar-circle-line"
           tone="primary"
         />
         <StatCard
           label="Ingresos del año"
-          value={money(yearRevenue)}
+          value={money(yearRevenue, false, currency)}
           hint={`Total acumulado en ${TODAY.substring(0, 4)}`}
           icon="ri-line-chart-line"
           tone="accent"
         />
         <StatCard
           label="Pendiente por cobrar"
-          value={money(pendingRevenue)}
+          value={money(pendingRevenue, false, currency)}
           hint="Pagos no pagados aún"
           icon="ri-time-line"
           tone="secondary"
         />
         <StatCard
           label="Vencido por cobrar"
-          value={money(overdueRevenue)}
+          value={money(overdueRevenue, false, currency)}
           hint="Pagos con fecha vencida"
           icon="ri-alert-line"
         />
@@ -79,7 +107,7 @@ export default function RevenueOverview({ payments }: RevenueOverviewProps) {
                   border: "1px solid #e5e7eb",
                   borderRadius: "0.375rem",
                 }}
-                formatter={(value: number) => money(value)}
+                formatter={(value: number) => money(value, false, currency)}
               />
               <Legend />
               <Bar dataKey="revenue" fill="#3b82f6" name="Ingresos" />
@@ -101,7 +129,7 @@ export default function RevenueOverview({ payments }: RevenueOverviewProps) {
                   <tr key={m.month} className="border-b border-background-100 hover:bg-background-50">
                     <td className="px-4 py-2 text-foreground-900">{m.monthLabel}</td>
                     <td className="px-4 py-2 text-right font-medium text-foreground-900">
-                      {money(m.revenue)}
+                      {money(m.revenue, false, currency)}
                     </td>
                     <td className="px-4 py-2 text-right text-foreground-500">
                       {yearRevenue > 0 ? ((m.revenue / yearRevenue) * 100).toFixed(1) : "0"}%
@@ -110,7 +138,7 @@ export default function RevenueOverview({ payments }: RevenueOverviewProps) {
                 ))}
                 <tr className="border-t-2 border-background-300 bg-background-50 font-bold">
                   <td className="px-4 py-2 text-foreground-900">Total</td>
-                  <td className="px-4 py-2 text-right text-foreground-900">{money(yearRevenue)}</td>
+                  <td className="px-4 py-2 text-right text-foreground-900">{money(yearRevenue, false, currency)}</td>
                   <td className="px-4 py-2 text-right text-foreground-500">100%</td>
                 </tr>
               </tbody>

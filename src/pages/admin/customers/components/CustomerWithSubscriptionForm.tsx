@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from "react";
 import Button from "@/components/base/Button";
 import { Field, FormError, SelectInput, TextInput } from "@/components/base/FormField";
-import type { Customer, CustomerStatus, Subscription } from "@/lib/nexora/types";
+import type { Customer, CustomerStatus, Subscription, Currency } from "@/lib/nexora/types";
 import { slugId } from "@/lib/nexora/format";
+import { getCurrencyLabel } from "@/lib/nexora/currency";
 
 interface CustomerWithSubscriptionFormProps {
   initial?: Customer;
@@ -37,6 +38,7 @@ export default function CustomerWithSubscriptionForm({
       planName: string;
       amount: string;
       billingCycle: "mensual" | "anual";
+      currency: Currency;
     }>
   >([]);
 
@@ -52,7 +54,7 @@ export default function CustomerWithSubscriptionForm({
   const addSubscription = () => {
     setSubscriptions((prev) => [
       ...prev,
-      { service: "plataforma", planName: "", amount: "", billingCycle: "mensual" },
+      { service: "plataforma", planName: "", amount: "", billingCycle: "mensual", currency: "USD" },
     ]);
   };
 
@@ -154,7 +156,7 @@ export default function CustomerWithSubscriptionForm({
       service: sub.service,
       planName: sub.planName,
       amount: Number(sub.amount),
-      currency: "USD",
+      currency: sub.currency,
       billingCycle: sub.billingCycle,
       startDate: new Date().toISOString().slice(0, 10),
       nextRenewal: calculateNextRenewal(sub.billingCycle),
@@ -349,7 +351,7 @@ export default function CustomerWithSubscriptionForm({
                   key={index}
                   className="bg-white p-2 rounded border border-primary-200 flex flex-col gap-2"
                 >
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5">
                     <div>
                       <label className="block text-xs font-medium text-foreground-700 mb-1">
                         Servicio
@@ -384,7 +386,7 @@ export default function CustomerWithSubscriptionForm({
 
                     <div>
                       <label className="block text-xs font-medium text-foreground-700 mb-1">
-                        Monto (USD)
+                        Monto
                       </label>
                       <TextInput
                         type="number"
@@ -398,6 +400,21 @@ export default function CustomerWithSubscriptionForm({
                       {errors[`sub-amount-${index}`] && (
                         <p className="mt-1 text-xs text-red-600">{errors[`sub-amount-${index}`]}</p>
                       )}
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-medium text-foreground-700 mb-1">
+                        Moneda
+                      </label>
+                      <SelectInput
+                        value={sub.currency}
+                        onChange={(e) =>
+                          updateSubscription(index, "currency", e.target.value)
+                        }
+                      >
+                        <option value="USD">USD ($)</option>
+                        <option value="DOP">DOP (RD$)</option>
+                      </SelectInput>
                     </div>
 
                     <div>

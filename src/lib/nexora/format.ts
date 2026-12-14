@@ -1,26 +1,44 @@
-const currencyFormatter = new Intl.NumberFormat("es-ES", {
+const currencyFormatterUSD = new Intl.NumberFormat("es-ES", {
   style: "currency",
   currency: "USD",
   minimumFractionDigits: 0,
   maximumFractionDigits: 0,
 });
 
-const currencyFormatterCents = new Intl.NumberFormat("es-ES", {
+const currencyFormatterUSDCents = new Intl.NumberFormat("es-ES", {
   style: "currency",
   currency: "USD",
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
 });
 
-export function money(value: number, withCents = false): string {
+const currencyFormatterDOP = new Intl.NumberFormat("es-DO", {
+  style: "currency",
+  currency: "DOP",
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 0,
+});
+
+const currencyFormatterDOPCents = new Intl.NumberFormat("es-DO", {
+  style: "currency",
+  currency: "DOP",
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+
+export function money(value: number, withCents = false, currency: "USD" | "DOP" = "USD"): string {
   if (!Number.isFinite(value)) return "—";
-  return withCents ? currencyFormatterCents.format(value) : currencyFormatter.format(Math.round(value));
+  if (currency === "USD") {
+    return withCents ? currencyFormatterUSDCents.format(value) : currencyFormatterUSD.format(Math.round(value));
+  }
+  return withCents ? currencyFormatterDOPCents.format(value) : currencyFormatterDOP.format(Math.round(value));
 }
 
-export function compactMoney(value: number): string {
-  if (value >= 1000000) return `$${(value / 1000000).toFixed(1)}M`;
-  if (value >= 1000) return `$${(value / 1000).toFixed(1)}k`;
-  return money(value);
+export function compactMoney(value: number, currency: "USD" | "DOP" = "USD"): string {
+  const symbol = currency === "USD" ? "$" : "RD$";
+  if (value >= 1000000) return `${symbol}${(value / 1000000).toFixed(1)}M`;
+  if (value >= 1000) return `${symbol}${(value / 1000).toFixed(1)}k`;
+  return money(value, false, currency);
 }
 
 export function parseDate(value: string): Date {

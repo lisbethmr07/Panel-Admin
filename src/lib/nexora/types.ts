@@ -1,4 +1,4 @@
-export type Currency = "USD";
+export type Currency = "USD" | "DOP";
 
 export type CustomerStatus = "activo" | "prospecto" | "inactivo";
 
