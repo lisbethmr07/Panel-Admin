@@ -1,0 +1,17 @@
+.git
+.gitignore
+README.md
+*.md
+node_modules
+.env.example
+.env.local
+.env.*.local
+eslint-rules
+CHECKLIST.txt
+DEPLOY_GUIDE.md
+DEPLOY_NOW.bat
+SETUP_SUMMARY.md
+STATUS.txt
+VERIFICAR.bat
+deploy.bat
+project_plan.md
