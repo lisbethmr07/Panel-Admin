@@ -6,7 +6,7 @@ import { TODAY } from "@/lib/nexora/format";
  */
 export function revenueByMonth(payments: Payment[], monthPrefix: string): number {
   return payments
-    .filter((item) => item.status === "pagado" && item.paymentDate.startsWith(monthPrefix))
+    .filter((item) => item.status === "pagado" && item.date.startsWith(monthPrefix))
     .reduce((total, item) => total + item.amount, 0);
 }
 
@@ -16,7 +16,7 @@ export function revenueByMonth(payments: Payment[], monthPrefix: string): number
 export function revenueYearToDate(payments: Payment[]): number {
   const year = TODAY.substring(0, 4);
   return payments
-    .filter((item) => item.status === "pagado" && item.paymentDate.startsWith(year))
+    .filter((item) => item.status === "pagado" && item.date.startsWith(year))
     .reduce((total, item) => total + item.amount, 0);
 }
 
