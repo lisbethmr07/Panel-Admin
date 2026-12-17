@@ -38,6 +38,7 @@ export const paymentStatusMeta: Record<PaymentStatus, Meta> = {
 export const quoteStatusMeta: Record<QuoteStatus, Meta> = {
   borrador: { label: "Borrador", tone: "neutral" },
   enviada: { label: "Enviada", tone: "warning" },
+  negociacion: { label: "En negociación", tone: "info" },
   aprobada: { label: "Aprobada", tone: "positive" },
   rechazada: { label: "Rechazada", tone: "danger" },
   vencida: { label: "Vencida", tone: "info" },
@@ -172,6 +173,7 @@ export const SUPPORT_COVERAGES: SupportCoverage[] = ["incluido", "puntual"];
 export const QUOTE_STATUSES: QuoteStatus[] = [
   "borrador",
   "enviada",
+  "negociacion",
   "aprobada",
   "rechazada",
   "vencida",

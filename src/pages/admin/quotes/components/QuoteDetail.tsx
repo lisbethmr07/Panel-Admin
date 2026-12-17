@@ -86,6 +86,11 @@ export default function QuoteDetail({
               Marcar enviada
             </Button>
           )}
+          {quote.status === "enviada" && (
+            <Button size="sm" variant="outline" icon="ri-chat-3-line" onClick={() => onStatus("negociacion")}>
+              En negociación
+            </Button>
+          )}
           {quote.status !== "aprobada" && (
             <Button size="sm" icon="ri-checkbox-circle-line" onClick={onApprove}>
               Aprobar y generar cobro

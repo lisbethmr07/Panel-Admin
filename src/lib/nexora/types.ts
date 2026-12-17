@@ -212,7 +212,7 @@ export interface ManagedUser {
   createdAt: string;
 }
 
-export type QuoteStatus = "borrador" | "enviada" | "aprobada" | "rechazada" | "vencida";
+export type QuoteStatus = "borrador" | "enviada" | "negociacion" | "aprobada" | "rechazada" | "vencida";
 
 export interface QuoteItem {
   id: string;

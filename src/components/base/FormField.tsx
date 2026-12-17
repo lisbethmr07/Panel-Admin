@@ -44,14 +44,12 @@ export function TextInput({
   return <input className={`${fieldClass(hasError)} box-border ${className}`} {...props} />;
 }
 
-export function SelectInput({
-  hasError,
-  className = "",
-  children,
-  ...props
-}: SelectHTMLAttributes<HTMLSelectElement> & { hasError?: boolean; children?: React.ReactNode }) {
+export function SelectInput(
+  props: SelectHTMLAttributes<HTMLSelectElement> & { hasError?: boolean }
+) {
+  const { hasError, className = "", children, ...rest } = props;
   return (
-    <select className={`${fieldClass(hasError)} box-border cursor-pointer ${className}`} {...props}>
+    <select className={`${fieldClass(hasError)} box-border cursor-pointer ${className}`} {...rest}>
       {children}
     </select>
   );
