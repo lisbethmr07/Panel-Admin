@@ -49,7 +49,7 @@ export function SelectInput({
   className = "",
   children,
   ...props
-}: SelectHTMLAttributes<HTMLSelectElement> & { hasError?: boolean }) {
+}: SelectHTMLAttributes<HTMLSelectElement> & { hasError?: boolean; children?: React.ReactNode }) {
   return (
     <select className={`${fieldClass(hasError)} box-border cursor-pointer ${className}`} {...props}>
       {children}
