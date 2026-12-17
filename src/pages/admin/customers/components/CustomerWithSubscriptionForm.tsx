@@ -53,7 +53,7 @@ export default function CustomerWithSubscriptionForm({
   const addSubscription = () => {
     setSubscriptions((prev) => [
       ...prev,
-      { service: "plataforma", planName: "", amount: "", billingCycle: "mensual", currency: "USD" },
+      { service: "plataforma", planName: "", amount: "", billingCycle: "mensual", currency: "USD" as Currency },
     ]);
   };
 
@@ -406,9 +406,9 @@ export default function CustomerWithSubscriptionForm({
                         Moneda
                       </label>
                       <SelectInput
-                        value={sub.currency}
+                        value={sub.currency || "USD"}
                         onChange={(e) =>
-                          updateSubscription(index, "currency", e.target.value)
+                          updateSubscription(index, "currency", e.target.value as Currency)
                         }
                       >
                         <option value="USD">USD ($)</option>
